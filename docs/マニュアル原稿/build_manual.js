@@ -1,16 +1,16 @@
-/** docs/manual/マニュアル.html から docs/日直勤務表アプリ_操作マニュアル.pdf を生成する。
+/** docs/マニュアル原稿/マニュアル.html から docs/マニュアル/日直勤務表アプリ_操作マニュアル.pdf を生成する。
  *
- *  使い方： node docs/manual/build_manual.js
+ *  使い方： node docs/マニュアル原稿/build_manual.js
  *  必要なもの：Playwright（Chromium）と日本語フォント（IPAゴシック等）
  *
- *  画面キャプチャ（docs/manual/images/）の撮り直しは shots.js を参照。
+ *  画面キャプチャ（docs/マニュアル原稿/images/）の撮り直しは shots.js を参照。
  */
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 const path = require('path');
 const fs = require('fs');
 
 const SRC = path.join(__dirname, 'マニュアル.html');
-const OUT = path.join(__dirname, '..', '日直勤務表アプリ_操作マニュアル.pdf');
+const OUT = path.join(__dirname, '..', 'マニュアル', '日直勤務表アプリ_操作マニュアル.pdf');
 
 (async () => {
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });

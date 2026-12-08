@@ -176,7 +176,7 @@ async function download(page, selector, file) {
       c.ok(tips.length >= 4, tag + '用語の「？」が足りない');
       c.ok(tips.some((t) => t.startsWith('処理期：') && t.includes('前期＝4〜9月')), tag + '処理期の説明');
       const href = await page.$eval('#manual-link', (a) => a.getAttribute('href'));
-      c.eq(href, 'docs/日直勤務表アプリ_操作マニュアル.pdf', tag + '操作マニュアルのリンク先');
+      c.eq(href, 'docs/マニュアル/日直勤務表アプリ_操作マニュアル.pdf', tag + '操作マニュアルのリンク先');
       c.has(await page.$eval('[data-tab="staff"]', (b) => b.innerText), '①', tag + 'タブに番号が無い');
       c.has(await page.$eval('[data-tab="history"]', (b) => b.innerText), '⑤', tag + '履歴・確認タブの番号');
       c.ok(!(await page.$eval('[data-tab="help"]', (b) => b.innerText)).match(/[①-⑨]/), tag + '使い方タブに番号が付いている');

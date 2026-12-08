@@ -5,7 +5,7 @@ images/garoon/garoon1〜6.png（無加工のキャプチャ）を読み、
 画面全体を暗くしたうえで、操作する場所だけを明るく浮かび上がらせ、
 矢印と番号を描いた images/garoon/step*.png を書き出す。
 
-    python3 docs/manual/annotate.py
+    python3 docs/マニュアル原稿/annotate.py
 
 キャプチャを撮り直したときは、下の TARGETS の座標も直すこと。
 座標はキャプチャの左上を原点とするピクセル値。

@@ -1,10 +1,10 @@
-/** docs/manual/申請手順.html から docs/日直勤務変更_申請手順.pdf を生成する。
+/** docs/マニュアル原稿/申請手順.html から docs/マニュアル/日直勤務変更_申請手順.pdf を生成する。
  *
  *  使い方：
- *    python3 docs/manual/annotate.py   … キャプチャに矢印等を焼き込む（先に実行）
- *    node docs/manual/build_apply.js   … PDFを作る
+ *    python3 docs/マニュアル原稿/annotate.py   … キャプチャに矢印等を焼き込む（先に実行）
+ *    node docs/マニュアル原稿/build_apply.js   … PDFを作る
  *
- *  画面キャプチャは docs/manual/images/garoon/ に置く。
+ *  画面キャプチャは docs/マニュアル原稿/images/garoon/ に置く。
  *    garoon1.png … ワークフロー（最新一覧）
  *    garoon2.png … 申請フォームの選択（カテゴリー一覧／切り出し済み）
  *    garoon3.png … 申請フォームの選択（人事関連／切り出し済み）
@@ -18,7 +18,7 @@ const path = require('path');
 const fs = require('fs');
 
 const SRC = path.join(__dirname, '申請手順.html');
-const OUT = path.join(__dirname, '..', '日直勤務変更_申請手順.pdf');
+const OUT = path.join(__dirname, '..', 'マニュアル', '日直勤務変更_申請手順.pdf');
 
 (async () => {
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });

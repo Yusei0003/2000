@@ -4,8 +4,8 @@
 
 | PDF | 読む人 | 内容 |
 | --- | --- | --- |
-| `docs/日直勤務表アプリ_操作マニュアル.pdf` | 勤務表の担当者 | アプリの使い方（復元・作成・交代の反映） |
-| `docs/日直勤務変更_申請手順.pdf` | 申請する職員 | Garoonでの変更届の出し方（5ステップ） |
+| `docs/マニュアル/日直勤務表アプリ_操作マニュアル.pdf` | 勤務表の担当者 | アプリの使い方（復元・作成・交代の反映） |
+| `docs/マニュアル/日直勤務変更_申請手順.pdf` | 申請する職員 | Garoonでの変更届の出し方（5ステップ） |
 
 以下はまず**アプリの操作マニュアル**についての説明です。申請手順のほうは末尾を参照してください。
 
@@ -28,10 +28,10 @@
 `マニュアル.html` を編集して、PDFを作り直します。
 
 ```bash
-node docs/manual/build_manual.js
+node docs/マニュアル原稿/build_manual.js
 ```
 
-`docs/日直勤務表アプリ_操作マニュアル.pdf` が上書きされます。
+`docs/マニュアル/日直勤務表アプリ_操作マニュアル.pdf` が上書きされます。
 
 ## 画面キャプチャを撮り直す場合
 
@@ -43,11 +43,11 @@ node docs/manual/build_manual.js
 python3 -m http.server 8899
 
 # 2. 別のターミナルでキャプチャを撮る
-node docs/manual/shots.js
+node docs/マニュアル原稿/shots.js
 
 # 3. 撮れた画像を images/ に配置してPDFを作り直す
 #    （shots.js の出力先は scratchpad なので、fig<章>-<番号>.png の名前でコピーします）
-node docs/manual/build_manual.js
+node docs/マニュアル原稿/build_manual.js
 ```
 
 `shots.js` は、デモデータの投入 → 勤務表の作成 → 確定 → バックアップ書出 → 復元 →
@@ -70,7 +70,7 @@ node docs/manual/build_manual.js
 
 ## 申請手順（Garoonでの変更届の出し方）
 
-`docs/日直勤務変更_申請手順.pdf` を作り直すためのファイルです。
+`docs/マニュアル/日直勤務変更_申請手順.pdf` を作り直すためのファイルです。
 元はNotebookLMで作られた資料で、その体裁（16:9・7面・暗転＋オレンジの矢印）をそのまま引き継いでいます。
 
 | ファイル | 役割 |
@@ -82,8 +82,8 @@ node docs/manual/build_manual.js
 | `images/garoon/step1〜step5.png` | `annotate.py` が作る注釈入り。HTMLが読むのはこちら |
 
 ```bash
-python3 docs/manual/annotate.py   # 先に注釈を焼き込む
-node docs/manual/build_apply.js   # PDFを作る
+python3 docs/マニュアル原稿/annotate.py   # 先に注釈を焼き込む
+node docs/マニュアル原稿/build_apply.js   # PDFを作る
 ```
 
 ### キャプチャを撮り直したとき

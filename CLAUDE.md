@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 このリポジトリで作業するときの約束事です。**作業を始める前に必ず読んでください。**
-これまでの経緯と未決事項は `docs/作業記録_2026-09.md` にあります。
+これまでの経緯と未決事項は `docs/作業記録/作業記録_2026-09.md` にあります。
 
 ---
 
@@ -21,9 +21,9 @@
 | `app/ui.js` | 画面の処理すべて（約4600行） |
 | `app/style.css` | 画面の見た目 |
 | `app/vendor/` | jsPDF・SheetJS・Tesseract.js（外部CDNは使わない＝オフラインで動かすため） |
-| `docs/仕様書.md` / `docs/設計書.md` | 仕様の正本。**アプリ内の「仕様書・設計書」タブにも表示される** |
+| `docs/仕様/仕様書.md` / `docs/仕様/設計書.md` | 仕様の正本。**アプリ内の「仕様書・設計書」タブにも表示される** |
 | `app/docs-content.js` | 上の2つを埋め込んだ**自動生成物**（直接編集しない） |
-| `docs/manual/` | 利用者向けマニュアル2冊の原稿（下記） |
+| `docs/マニュアル原稿/` | 利用者向けマニュアル2冊の原稿（下記） |
 | `tests/` | 回帰テスト |
 
 ---
@@ -45,10 +45,10 @@
 
 1. **テストを通す** — `node tests/run_all.js`（全件成功が必須）
 2. 新しい機能・直した不具合には、**テストを足す**（`tests/*.test.js`）
-3. **仕様書を更新する** — `docs/仕様書.md` の該当節と、末尾「12. 改訂履歴」に1行追加
-   （版番号は直前の続き。現在の最新は **1.55**）
-4. **`node docs/build_docs.js`** を実行して `app/docs-content.js` を作り直す（忘れるとアプリ内の仕様書が古いまま）
-5. 画面の操作が変わったら、`index.html` の「使い方」タブの説明と、マニュアル（`docs/manual/`）も直す
+3. **仕様書を更新する** — `docs/仕様/仕様書.md` の該当節と、末尾「12. 改訂履歴」に1行追加
+   （版番号は直前の続き。現在の最新は **1.56**）
+4. **`node docs/仕様/build_docs.js`** を実行して `app/docs-content.js` を作り直す（忘れるとアプリ内の仕様書が古いまま）
+5. 画面の操作が変わったら、`index.html` の「使い方」タブの説明と、マニュアル（`docs/マニュアル原稿/`）も直す
 6. コミット・プッシュ（ブランチ `claude/duty-roster-automation-app-qhozys`）
 
 ### コミットメッセージ
@@ -91,22 +91,22 @@ Chromium は `/opt/pw-browsers/chromium` を使う。
   ただし課長補佐・副主幹どうしの組合せは避ける
 - ペアは**同性**。女性を優先し、女性が尽きた日から男性へ**一方向**に切り替わる（戻らない）
 - 同一処理期内は**原則1人1回**。尽きた場合のみ2回目を「要確認」として許す
-- 詳細は `docs/仕様書.md` 8章
+- 詳細は `docs/仕様/仕様書.md` 8章
 
 ---
 
-## マニュアル（`docs/manual/`）
+## マニュアル（`docs/マニュアル原稿/`）
 
 | PDF | 読む人 | 作り直し方 |
 | --- | --- | --- |
-| `docs/日直勤務表アプリ_操作マニュアル.pdf` | 勤務表の担当者 | `node docs/manual/build_manual.js` |
-| `docs/日直勤務変更_申請手順.pdf` | 申請する職員 | `python3 docs/manual/annotate.py` → `node docs/manual/build_apply.js` |
+| `docs/マニュアル/日直勤務表アプリ_操作マニュアル.pdf` | 勤務表の担当者 | `node docs/マニュアル原稿/build_manual.js` |
+| `docs/マニュアル/日直勤務変更_申請手順.pdf` | 申請する職員 | `python3 docs/マニュアル原稿/annotate.py` → `node docs/マニュアル原稿/build_apply.js` |
 
-- 操作マニュアルの画面写真は `docs/manual/shots.js` がアプリを実際に操作して撮る（架空データ）
+- 操作マニュアルの画面写真は `docs/マニュアル原稿/shots.js` がアプリを実際に操作して撮る（架空データ）
 - **Garoon（グループウェア）の画面は、必ず利用者からもらった実物のスクリーンショットを使う。**
   生成AIで描かせたり、描き起こしたりしない（実在しないメニューや誤った氏名が入る）
 - 申請手順は **NotebookLM版の体裁（16:9・暗転＋オレンジの矢印）を維持する**のが利用者の意向
-- 詳しくは `docs/manual/README.md`
+- 詳しくは `docs/マニュアル原稿/README.md`
 
 ---
 
@@ -126,7 +126,7 @@ Chromium は `/opt/pw-browsers/chromium` を使う。
 | Playwright の `setInputFiles` は**日本語ファイル名を無視する** | ASCII名で保存してから渡す |
 | Playwright のダウンロードは**日本語のファイル名が「download」になる**（実際のChromeでは正しい名前） | アプリが付けた名前は `<a download>` の値を横取りして確かめる（`tests/changelog_export.test.js`） |
 | データが空の状態で開くと「はじめてお使いですか？」が画面を覆う | 空から始めるテスト・撮影では `#welcome-later` を押して閉じてから操作する |
-| `docs/manual/shots.js` を実行すると `docs/manual/` に作業ファイル（`backup_demo.json` 等）と `shots/` が残る | 使う画像だけ `images/` にコピーし、残りは消す |
+| `docs/マニュアル原稿/shots.js` を実行すると `docs/マニュアル原稿/` に作業ファイル（`backup_demo.json` 等）と `shots/` が残る | 使う画像だけ `images/` にコピーし、残りは消す |
 | `select.value = x` では `change` が発火しない | `dispatchEvent(new Event('change'))` を明示する |
 | 結果表のプルダウンは変更のたびに描き直される | 要素は操作の直前に取り直す（古いハンドルは無効） |
 | `page.screenshot({clip})` はビューポートの外が切れる | `scrollIntoView({block:'center'})` してから撮る |
