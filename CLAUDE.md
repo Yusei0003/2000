@@ -16,12 +16,13 @@
 
 | ファイル | 役割 |
 | --- | --- |
-| `app.js` | 割当ロジック（DOMに依存しない。Nodeから `require` できる） |
-| `ui.js` | 画面の処理すべて（約4600行） |
-| `index.html` / `style.css` | 画面。「使い方」タブの説明文も `index.html` にある |
-| `vendor/` | jsPDF・SheetJS・Tesseract.js（外部CDNは使わない＝オフラインで動かすため） |
+| `index.html` | 画面。「使い方」タブの説明文もここ。**利用者がダブルクリックで開くので、これだけは直下に置く** |
+| `app/app.js` | 割当ロジック（DOMに依存しない。Nodeから `require` できる） |
+| `app/ui.js` | 画面の処理すべて（約4600行） |
+| `app/style.css` | 画面の見た目 |
+| `app/vendor/` | jsPDF・SheetJS・Tesseract.js（外部CDNは使わない＝オフラインで動かすため） |
 | `docs/仕様書.md` / `docs/設計書.md` | 仕様の正本。**アプリ内の「仕様書・設計書」タブにも表示される** |
-| `docs-content.js` | 上の2つを埋め込んだ**自動生成物**（直接編集しない） |
+| `app/docs-content.js` | 上の2つを埋め込んだ**自動生成物**（直接編集しない） |
 | `docs/manual/` | 利用者向けマニュアル2冊の原稿（下記） |
 | `tests/` | 回帰テスト |
 
@@ -45,8 +46,8 @@
 1. **テストを通す** — `node tests/run_all.js`（全件成功が必須）
 2. 新しい機能・直した不具合には、**テストを足す**（`tests/*.test.js`）
 3. **仕様書を更新する** — `docs/仕様書.md` の該当節と、末尾「12. 改訂履歴」に1行追加
-   （版番号は直前の続き。現在の最新は **1.54**）
-4. **`node build_docs.js`** を実行して `docs-content.js` を作り直す（忘れるとアプリ内の仕様書が古いまま）
+   （版番号は直前の続き。現在の最新は **1.55**）
+4. **`node docs/build_docs.js`** を実行して `app/docs-content.js` を作り直す（忘れるとアプリ内の仕様書が古いまま）
 5. 画面の操作が変わったら、`index.html` の「使い方」タブの説明と、マニュアル（`docs/manual/`）も直す
 6. コミット・プッシュ（ブランチ `claude/duty-roster-automation-app-qhozys`）
 

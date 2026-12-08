@@ -2,7 +2,7 @@
  *  app.js を Node から読み込み、ルールが守られているかを直接確かめる。
  */
 const path = require('path');
-const app = require(path.resolve(__dirname, '..', 'app.js'));
+const app = require(path.resolve(__dirname, '..', 'app', 'app.js'));
 const { Check } = require('./helpers');
 const { buildStaff, PERIOD } = require('./fixtures');
 

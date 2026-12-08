@@ -84,7 +84,7 @@
 - 変更届のスクリーンショット読み取り（OCR）機能は、`index.html` を`python3 -m http.server`等で配信して開いている場合のみ使用できます。ダブルクリックで直接開いた場合（`file://`）はブラウザの制約により使用できません。この場合も手入力、および変更届のテキスト貼り付けによる読み取りは引き続き使用できます。
 - OCRの読み取り結果は誤読することがあります（特に人名の漢字）。必ず内容を確認し、必要に応じて手入力で修正してから「反映する」を押してください。
 - 変更届のテキスト貼り付けは、貼り付けた文章の中から「交代相手氏名」「申請日」「変更する日付」「申請者」の各ラベルを探して読み取る方式のため、これらのラベル文言を含まない形式の文章では読み取れません（この場合も手入力は使用できます）。
-- Excel取込・PDF出力・OCR機能は以下のライブラリを同梱して実現しており、外部通信は行いません（`vendor/`配下）。
+- Excel取込・PDF出力・OCR機能は以下のライブラリを同梱して実現しており、外部通信は行いません（`app/vendor/`配下）。
   - [SheetJS](https://sheetjs.com/)（`xlsx.core.min.js`、Apache License 2.0）
   - [html2canvas](https://html2canvas.hertzen.com/)（`html2canvas.min.js`、MIT License）
   - [jsPDF](https://github.com/parallax/jsPDF)（`jspdf.umd.min.js`、MIT License）

@@ -807,7 +807,7 @@ function renderDocTab() {
   const md = currentDocKind === 'spec' ? (typeof SPEC_DOC_MD !== 'undefined' ? SPEC_DOC_MD : '') : (typeof DESIGN_DOC_MD !== 'undefined' ? DESIGN_DOC_MD : '');
   container.innerHTML = md
     ? renderMarkdownDoc(md)
-    : '<p class="hint">文書を読み込めませんでした（docs-content.js が見つかりません。node build_docs.js を実行してください）。</p>';
+    : '<p class="hint">文書を読み込めませんでした（docs-content.js が見つかりません。node docs/build_docs.js を実行してください）。</p>';
 }
 function initDocsTab() {
   document.querySelectorAll('.doc-switch-btn').forEach((btn) => {
@@ -3462,9 +3462,9 @@ async function runChangeOcr(file, targetDate, candidates, currentName) {
   let worker;
   try {
     worker = await Tesseract.createWorker('jpn', 1, {
-      workerPath: 'vendor/tesseract-worker.min.js',
-      corePath: 'vendor/',
-      langPath: 'vendor/',
+      workerPath: 'app/vendor/tesseract-worker.min.js',
+      corePath: 'app/vendor/',
+      langPath: 'app/vendor/',
       gzip: true,
     });
     const { data } = await worker.recognize(file);
